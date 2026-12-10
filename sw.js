@@ -2,7 +2,7 @@
    - 게임 파일: 인터넷이 되면 항상 새 버전을 받아 오고(업데이트 자동 반영), 안 되면 저장해 둔 것으로 실행
    - 글씨체(구글 폰트): 한 번 받으면 저장해 두고 계속 사용
    게임 파일 목록이 바뀌면 VERSION 숫자를 올려 주세요. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'toy-arena-' + VERSION;
 const CORE = [
   './',
@@ -46,7 +46,7 @@ self.addEventListener('fetch', e => {
   // 게임 파일: 인터넷 먼저, 안 되면 저장된 것
   if (url.origin === self.location.origin) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })  // 브라우저 캐시를 건너뛰고 서버에 새 버전이 있는지 확인
         .then(res => {
           if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
           return res;
