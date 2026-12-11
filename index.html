@@ -182,7 +182,7 @@ const power=n=>1+.45*Math.pow(n-1,1.47);         // 스테이지별 적 전투�
 const rpow=n=>1+.6*Math.pow(n-1,1.5);            // 코인 보상 기준(적이 약해져도 보상은 그대로 유지)
 const isBoss=n=>n%10===0;
 const shopLv=()=>Math.min(8,1+Math.floor((S.stage-1)/25));
-const basePrice=()=>6*mult(shopLv());
+const basePrice=()=>8*mult(shopLv());
 const price=()=>Math.round(basePrice()); // 살 때마다 값이 오르지 않음: 코인만 있으면 칸이 찰 때까지 계속 살 수 있음
 /* 경기장 (월드 좌표) */
 const WW=360,WH=560,IX=18,IY=18,IW=324,IH=524,CR=56,GX=27,GY=348,GC=58,GG=4;
